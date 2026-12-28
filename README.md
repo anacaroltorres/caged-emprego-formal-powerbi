@@ -18,6 +18,8 @@ Análise em Power BI do saldo de empregos formais no Brasil (CAGED) entre janeir
 - **Modelo:** tabela `calendario` relacionada à base (1 para muitos).
 - **DAX:** medidas com `SUM` e `CALCULATE`.
 - **Interações:** o filtro de setor afeta apenas o gráfico de linhas; o cartão geral e o gráfico de barras ficam fixos.
+  
+**Setores analisados:** Agropecuária, Extrativa Mineral, Indústria de Transformação, Serviços Industriais de Utilidade Pública (S.I.U.P.), Construção Civil, Comércio, Serviços e Administração Pública.
 
 ## DAX utilizado no projeto
 
