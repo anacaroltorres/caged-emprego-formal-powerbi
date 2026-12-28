@@ -1,28 +1,52 @@
 # Mercado de Trabalho Formal no Brasil (2013–2019)
 
-Análise em Power BI do saldo de empregos formais no Brasil (CAGED) entre janeiro de 2013 e setembro de 2019, comparando o desempenho dos 8 setores econômicos ao longo do tempo e destacando o impacto da recessão de 2015–2016.
+Análise exploratória dos dados do CAGED utilizando Power BI, com foco na evolução do saldo de empregos formais no Brasil entre janeiro de 2013 e setembro de 2019. O projeto compara oito setores econômicos, identifica tendências ao longo do período e observa os efeitos da recessão econômica de 2015–2016 sobre o mercado de trabalho.
+
 ![Dashboard do emprego formal no Brasil](caged_img.png)
 
-## Resultados
+## Principais resultados
 
-- **Saldo acumulado:** -1.119.011 vagas formais (2013 a set/2019).
-- **2015–2016:** cerca de 3 milhões de vagas fechadas. O saldo volta a ficar positivo em 2018, mas sem compensar a perda.
-- **Setores:** Indústria de Transformação (-927 mil) e Construção Civil (-888 mil) puxaram a queda. Serviços ficou positivo (+758 mil).
-- **Sazonalidade:** queda forte todo dezembro, mesmo em anos de alta.
+- **Saldo acumulado:** -1.119.011 vagas formais no período analisado.
+- **Recessão de 2015–2016:** aproximadamente 3 milhões de vagas encerradas. O saldo voltou a ser positivo em 2018, mas não foi suficiente para recuperar as perdas anteriores.
+- **Setores mais afetados:** Indústria de Transformação (-927 mil) e Construção Civil (-888 mil).
+- **Destaque positivo:** o setor de Serviços apresentou saldo acumulado de +758 mil vagas.
+- **Sazonalidade:** dezembro apresentou quedas expressivas no saldo de empregos, inclusive em anos com resultado positivo.
 
-**Ressalva:** os dados usados são da série sem ajustes (não inclui declarações fora do prazo). Na série com ajustes, o saldo total cai para -6.932 — a crise de 2015–2016 continua, mas o acumulado do período fica quase zerado.
+**Nota sobre os dados:** os resultados acima utilizam a série sem ajustes, que não considera declarações realizadas fora do prazo. Na série com ajustes, o saldo acumulado do período é de -6.932 vagas. Apesar da diferença no resultado total, a retração de 2015–2016 continua visível na evolução mensal.
 
-## O que foi feito
+## Desenvolvimento
 
-- **Power Query:** remoção de linhas nulas, cabeçalhos extras e coluna de total; *Unpivot* dos setores em linhas (tabela final `emprego_2013_2019` com 648 linhas: `mes_ano`, `setor`, `saldo`).
-- **Modelo:** tabela `calendario` relacionada à base (1 para muitos).
-- **DAX:** medidas com `SUM` e `CALCULATE`.
-- **Interações:** o filtro de setor afeta apenas o gráfico de linhas; o cartão geral e o gráfico de barras ficam fixos.
-- **Setores analisados:** Agropecuária, Extrativa Mineral, Indústria de Transformação, Serviços Industriais de Utilidade Pública (S.I.U.P.), Construção Civil, Comércio, Serviços e Administração Pública.
+### Tratamento dos dados
+- Importação e tratamento da base no Power Query.
+- Remoção de linhas nulas, cabeçalhos extras e coluna de total.
+- Aplicação de *Unpivot* para transformar os setores, originalmente distribuídos em colunas, em registros de uma única coluna.
+- Organização da tabela final `emprego_2013_2019`, com 648 registros e três campos: `mes_ano`, `setor` e `saldo`.
 
-## DAX utilizado no projeto
+### Modelagem
+- Criação de uma tabela calendário (`calendario`).
+- Relacionamento entre calendário e tabela de empregos, com cardinalidade de um para muitos (1:N).
 
-**Tabela calendário**
+### Análise e visualização
+- Criação de medidas DAX utilizando `SUM` e `CALCULATE`.
+- Comparação da evolução mensal do saldo de empregos entre os setores.
+- Análise do saldo acumulado e do desempenho setorial.
+- Configuração das interações entre os visuais: o filtro de setor afeta o gráfico de linhas, enquanto o cartão geral e o gráfico de barras permanecem fixos.
+
+## Setores analisados
+
+1. Agropecuária
+2. Extrativa Mineral
+3. Indústria de Transformação
+4. Serviços Industriais de Utilidade Pública (S.I.U.P.)
+5. Construção Civil
+6. Comércio
+7. Serviços
+8. Administração Pública
+
+## DAX
+
+### Tabela calendário
+
 ```dax
 calendario =
 ADDCOLUMNS(
@@ -32,10 +56,16 @@ ADDCOLUMNS(
     "Mes", FORMAT([Date], "mmm"),
     "Trimestre", "T" & QUARTER([Date])
 )
-
 ```
-## Fonte
 
-- **Base:** Cadastro Geral de Empregados e Desempregados (CAGED) — Ministério do Trabalho e Emprego
-- **Arquivo:** `4-tabelas.xls`, Tabela 10
-- **Link:** https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/caged
+## Ferramentas
+
+- Power BI
+- Power Query
+- DAX
+
+## Fonte dos dados
+
+- **Base:** Cadastro Geral de Empregados e Desempregados (CAGED) — Ministério do Trabalho e Emprego.
+- **Arquivo:** `4-tabelas.xls`, Tabela 10.
+- **Portal:** [CAGED — Ministério do Trabalho e Emprego](https://www.gov.br/trabalho-e-emprego/pt-br/acesso-a-informacao/acoes-e-programas/programas-projetos-acoes-obras-e-atividades/estatisticas-trabalho/caged)
