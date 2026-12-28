@@ -29,8 +29,7 @@ Análise do saldo de empregos formais no Brasil com base nos dados do CAGED, ent
 
 ## DAX
 
-### Tabela calendário
-
+**Tabela calendário**
 ```dax
 calendario =
 ADDCOLUMNS(
@@ -40,6 +39,15 @@ ADDCOLUMNS(
     "Mes", FORMAT([Date], "mmm"),
     "Trimestre", "T" & QUARTER([Date])
 )
+```
+
+**Medidas**
+```dax
+saldo_total = SUM(emprego_2013_2019[saldo])
+
+saldo_servicos = CALCULATE([saldo_total], emprego_2013_2019[setor] = "Serviços")
+
+saldo_construcao = CALCULATE([saldo_total], emprego_2013_2019[setor] = "Const. Civil")
 ```
 
 ## Ferramentas e fonte
