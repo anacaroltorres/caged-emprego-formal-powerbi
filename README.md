@@ -1,7 +1,6 @@
 # Mercado de Trabalho Formal no Brasil (2013–2019)
 
-Análise em Power BI do saldo de empregos formais (CAGED) entre janeiro de 2013 e setembro de 2019, por setor econômico e mês a mês.
-
+Análise em Power BI do saldo de empregos formais no Brasil (CAGED) entre janeiro de 2013 e setembro de 2019, comparando o desempenho dos 8 setores econômicos ao longo do tempo e destacando o impacto da recessão de 2015–2016.
 ![Dashboard do emprego formal no Brasil](caged_img.png)
 
 ## Resultados
